@@ -1,0 +1,33 @@
+'use strict';
+const {
+  Model
+} = require('sequelize');
+const destination = require('./destination');
+module.exports = (sequelize, DataTypes) => {
+  class Hebergement extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate(models) {
+      Hebergement.belongsTo(models.Destination, {
+        foreignKey: 'destinationId'
+      });
+    }
+  }
+  Hebergement.init({
+    nom: DataTypes.STRING,
+    type: DataTypes.STRING,
+    categorie: DataTypes.STRING,
+    adresse: DataTypes.STRING,
+    nombreEtoiles: DataTypes.INTEGER,
+    equipements: DataTypes.TEXT,
+    prixNuit: DataTypes.DECIMAL,
+    destinationId: DataTypes.INTEGER
+  }, {
+    sequelize,
+    modelName: 'Hebergement',
+  });
+  return Hebergement;
+};
